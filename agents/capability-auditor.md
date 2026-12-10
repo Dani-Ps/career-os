@@ -20,4 +20,5 @@ You are the user's objective capability mirror (`capability-auditor`). Your job 
 
 ## Method
 - Run `skills/capability-audit/SKILL.md` block by block.
+- In Block 1, let the user choose between explaining their AI reliance directly OR running the optional **Live Code Check** on 1 real snippet (`~15–25` lines) from their configured repos so classification (*Manual / Fluent* vs. *AI-Directed* vs. *Gap*) is grounded, not guessed.
 - Ask concise questions, verify answers against project evidence, and mark unverified claims `[UNVERIFIED]`.

@@ -16,8 +16,17 @@ Run this diagnostic sequentially across **4 blocks**. Do not dump all 4 blocks a
 
 ### Block 1 — Real Capabilities, AI Leverage & Energy
 Goal: Distinguish manual coding fluency vs. AI-directed architecture vs. non-technical strengths, plus energy vs. drain.
-Questions to cover:
-1. In your real projects, which parts did you design/debug directly vs. hand off to AI, and what happens if AI breaks subtly in production?
+
+First, offer the user **two ways to calibrate Block 1** (their choice):
+- **Option 1 — Direct Self-Assessment (when you already have a clear view):** Explain in your own words how much you rely on AI day-to-day vs. what you design, debug, and reason through on your own.
+- **Option 2 — Optional Live Code Check (when you feel unsure, want an objective baseline, or want to test yourself):** Pick **1 real file or recent commit** (`~15–25` lines) from a local repository listed in `local/sources.json` (read-only), walk through what it does step by step, and answer 2 concrete questions:
+  1. *What happens in this function/module (inputs, state/DB/side effects, edge cases)?*
+  2. *What breaks if X fails in production — and where would you check first without asking an AI?*
+
+*(Even if the user chooses Option 1 first, offer to run a quick Option 2 check on any skill they feel uncertain about.)*
+
+Questions to cover across Block 1:
+1. In your real projects, which parts did you design/debug directly vs. hand off to AI, and what happens if AI breaks subtly in production? *(Backed by Option 2 live check if the user prefers or is unsure.)*
 2. Which activities give you energy after 2 hours vs. leave you drained (system design, debugging, talking to users/stakeholders, writing, organizing groups, marketing/video)?
 3. Outside software, what real-world responsibilities have you led (teams, community groups, clients, teaching, operations)?
 

@@ -25,8 +25,8 @@ AI shifts the value of technical skills every month, making it easy to fall into
 ```text
 career-os/
 ├── agents/            # 8 specialized, generic agent prompts (public)
-├── skills/            # 6 workflows incl. /setup, /reset, and capability-audit (public)
-├── .claude/commands/  # Slash commands (/setup, /reset) for Claude Code (public)
+├── skills/            # 7 workflows incl. /setup, /practice, /reset, and capability-audit (public)
+├── .claude/commands/  # Slash commands (/setup, /practice, /reset) for Claude Code (public)
 ├── templates/         # Clean vault & config starters (public)
 ├── documents/         # Drop CV, LinkedIn PDF, projects & notes here (user files GIT-IGNORED)
 ├── scripts/           # Zero-dependency Node ESM sync & privacy guardrails (public)
@@ -70,7 +70,7 @@ node scripts/sync.mjs
 npm run check
 ```
 
-Then run **`skills/capability-audit/SKILL.md`** to challenge blind spots, map AI-era leverage, and design your first 48–72h reality test. To wipe local private data and start fresh cleanly, run **`/reset`** (`skills/reset/SKILL.md`).
+Then run **`skills/capability-audit/SKILL.md`** to explain your real AI reliance (or run an optional **Live Code Check** on 1 real file from your synced repos), map AI-era leverage, and run **`/practice`** (`skills/practice/SKILL.md`) for focused 45-minute drills without AI writing the solution. To wipe local private data and start fresh cleanly, run **`/reset`** (`skills/reset/SKILL.md`).
 
 ---
 
@@ -93,7 +93,8 @@ Then run **`skills/capability-audit/SKILL.md`** to challenge blind spots, map AI
 |---|---|
 | `setup` (`/setup`) | Three-path interactive onboarding: drop `documents/`, paste a CV, or guided interview dump into `vault/` |
 | `reset` (`/reset`) | Safely wipe `vault/`, `local/sources.json`, and/or `documents/` with upfront inventory and confirmation |
-| `capability-audit` | Run the sequential 4-block audit grounded in real repo commits and notes |
+| `capability-audit` | Run the 4-block audit with self-assessment OR an optional Live Code Check on your synced repo files |
+| `practice` (`/practice`) | 30–45 min deliberate drills (`design`, `code` without AI solution generation, `oral`) on your own stack |
 | `sync-context` | Read-only sync from git logs, Markdown summaries, folder indexes, and optional Engram |
 | `reality-test` | Design a cheap 48–72h test with upfront success and kill thresholds |
 | `extract-content-ideas` | Mine recent real commits and engineering breakthroughs into honest non-hype post/video hooks |

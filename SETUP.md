@@ -86,8 +86,8 @@ Instead of filling Markdown templates by hand, drop existing files into `documen
 - **Path B:** Parses one pasted CV or LinkedIn export directly in chat.
 - **Path C:** Runs a guided conversational dump (supports `--section repos|profile|constraints`).
 
-Once `/setup` finishes, start the 4-block diagnostic:
+Once `/setup` finishes, start the 4-block diagnostic (choosing either honest self-assessment or an optional Live Code Check on one of your repo files):
 
 > "Read `AGENTS.md` and run `skills/capability-audit/SKILL.md` starting from Block 1."
 
-To wipe local personal files and re-run onboarding cleanly, run **`/reset`** (`skills/reset/SKILL.md`).
+To run focused 30–45 minute practice drills (`design`, `code`, or `oral`) without AI writing your solution, run **`/practice`** (`skills/practice/SKILL.md`). To wipe local personal files and re-run onboarding cleanly, run **`/reset`** (`skills/reset/SKILL.md`).

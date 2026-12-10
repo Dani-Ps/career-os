@@ -10,8 +10,8 @@ Open-source, local-first operating system for navigating career direction, capab
 
 ## Repository Layout
 - `agents/`: Public, generic specialized agent definitions (no personal data).
-- `skills/`: Reusable workflows (`setup`, `reset`, `capability-audit`, `sync-context`, `reality-test`, `extract-content-ideas`).
-- `.claude/commands/`: Slash command entrypoints (`/setup`, `/reset`) for Claude Code.
+- `skills/`: Reusable workflows (`setup`, `reset`, `capability-audit`, `practice`, `sync-context`, `reality-test`, `extract-content-ideas`).
+- `.claude/commands/`: Slash command entrypoints (`/setup`, `/reset`, `/practice`) for Claude Code.
 - `templates/`: Clean Markdown vault and config templates copied into your local vault on `init`.
 - `documents/`: Private intake folders (`cv/`, `linkedin/`, `projects/`, `notes/`) for `/setup` (strictly git-ignored except `README.md` and `.gitkeep`).
 - `scripts/` & `tests/`: Zero-dependency Node.js `.mjs` sync engine, privacy auditor, and `node:test` test suite.
