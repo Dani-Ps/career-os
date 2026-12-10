@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_VAULT_DIR = "vault";
+const DOCUMENT_SUBFOLDERS = ["cv", "linkedin", "projects", "notes"];
 
 /**
  * Recursively copy template files without overwriting existing user data unless overwrite is true.
@@ -43,7 +44,7 @@ async function copyDirectorySafe(srcDir, dstDir, { overwrite = false, rootDst = 
 }
 
 /**
- * Initialize a private local vault and local/sources.json from public templates.
+ * Initialize a private local vault, document drop folders, and local/sources.json from public templates.
  */
 export async function runInit({
   rootDir = process.cwd(),
@@ -60,6 +61,10 @@ export async function runInit({
     overwrite,
     rootDst: targetVaultDir,
   });
+
+  await Promise.all(
+    DOCUMENT_SUBFOLDERS.map((sub) => fs.mkdir(path.join(rootDir, "documents", sub), { recursive: true })),
+  );
 
   const localDir = path.join(rootDir, "local");
   const sourcesPath = path.join(localDir, "sources.json");

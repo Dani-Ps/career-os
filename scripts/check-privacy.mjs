@@ -16,6 +16,14 @@ const FORBIDDEN_PATH_PREFIXES = [
   ".claude/settings.local.json",
 ];
 
+const ALLOWED_DOCUMENT_PATHS = new Set([
+  "documents/README.md",
+  "documents/cv/.gitkeep",
+  "documents/linkedin/.gitkeep",
+  "documents/projects/.gitkeep",
+  "documents/notes/.gitkeep",
+]);
+
 const FORBIDDEN_EXTENSIONS = [".pem", ".key", ".db", ".db-wal", ".db-shm"];
 
 const ALLOWED_EMAIL_DOMAINS = new Set([
@@ -47,6 +55,9 @@ const CONTENT_PATTERNS = [
 function isForbiddenPath(relPath) {
   const normalized = relPath.replace(/\\/g, "/");
   if (FORBIDDEN_PATH_PREFIXES.some((prefix) => normalized === prefix.replace(/\/$/, "") || normalized.startsWith(prefix))) {
+    return true;
+  }
+  if ((normalized === "documents" || normalized.startsWith("documents/")) && !ALLOWED_DOCUMENT_PATHS.has(normalized)) {
     return true;
   }
   const base = path.basename(normalized);

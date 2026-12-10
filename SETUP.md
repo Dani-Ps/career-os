@@ -27,7 +27,7 @@ git config core.hooksPath .githooks
 ```
 
 Every `git commit` executes `node scripts/check-privacy.mjs` and blocks the commit if it detects:
-- Private workspace directories (`vault/`, `local/`, `profile/`, `.career-local/`)
+- Private workspace directories (`vault/`, `local/`, `profile/`, `.career-local/`) and any user files inside `documents/`
 - Environment or credential files (`.env`, `*.pem`, `*.key`, `*.db*`)
 - API tokens (`ghp_`, `gho_`, `github_pat_`, `sk-ant-`, `sk-proj-`, `AKIA...`)
 - Non-example email addresses, phone numbers, or concrete `/Users/<username>/` or `/home/<username>/` paths
@@ -78,8 +78,16 @@ npm run check
 
 This generates `vault/08-Sync/latest-pulse.md` (and `.json`) with consolidated recent activity.
 
-## 5. Start Block 1 of the Capability Audit
+## 5. Populate Context Fast with `/setup`
 
-Open your AI assistant (`claude`, Antigravity, Codex, OpenCode, etc.) in the repository root and run:
+Instead of filling Markdown templates by hand, drop existing files into `documents/` (see [documents/README.md](./documents/README.md)) and run **`/setup`** in Claude Code (or ask any AI assistant to follow `skills/setup/SKILL.md`):
+
+- **Path A:** Reads everything in `documents/{cv,linkedin,projects,notes}` and cross-references dates, roles, and skills before updating `vault/`.
+- **Path B:** Parses one pasted CV or LinkedIn export directly in chat.
+- **Path C:** Runs a guided conversational dump (supports `--section repos|profile|constraints`).
+
+Once `/setup` finishes, start the 4-block diagnostic:
 
 > "Read `AGENTS.md` and run `skills/capability-audit/SKILL.md` starting from Block 1."
+
+To wipe local personal files and re-run onboarding cleanly, run **`/reset`** (`skills/reset/SKILL.md`).

@@ -60,6 +60,9 @@ describe("runInit", () => {
 
     const preserved = await fs.readFile(path.join(repoDir, "vault", "00-Home.md"), "utf8");
     assert.equal(preserved, "# User Edited\n");
+
+    const docsStat = await fs.stat(path.join(repoDir, "documents", "cv"));
+    assert.equal(docsStat.isDirectory(), true);
   });
 });
 
@@ -114,9 +117,14 @@ describe("runSync", () => {
 });
 
 describe("auditRepoPrivacy", () => {
-  it("passes clean open-source files and flags private paths, emails, and home paths", async () => {
+  it("passes clean open-source files and flags private paths, dropped documents, emails, and home paths", async () => {
     const clean = await auditRepoPrivacy({
-      files: ["README.md", "agents/career-orchestrator.md"],
+      files: [
+        "README.md",
+        "agents/career-orchestrator.md",
+        "documents/README.md",
+        "documents/cv/.gitkeep",
+      ],
       readFileText: async () => "Use path /Users/<user>/dev and email user@example.com\n",
     });
     assert.equal(clean.ok, true);
@@ -124,7 +132,7 @@ describe("auditRepoPrivacy", () => {
     const fakeEmail = ["realperson", "gmail.com"].join("@");
     const fakePath = ["", "Users", "alice", "dev", "secret"].join("/");
     const leaked = await auditRepoPrivacy({
-      files: ["vault/00-Home.md", "README.md", "SETUP.md"],
+      files: ["vault/00-Home.md", "documents/cv/resume.pdf", "README.md", "SETUP.md"],
       readFileText: async (file) => {
         if (file === "README.md") return `Contact me at ${fakeEmail}`;
         if (file === "SETUP.md") return `Path is ${fakePath}`;
@@ -134,7 +142,7 @@ describe("auditRepoPrivacy", () => {
     assert.equal(leaked.ok, false);
     assert.deepEqual(
       leaked.violations.map((v) => v.type),
-      ["forbidden_path", "email_address", "local_home_path"],
+      ["forbidden_path", "forbidden_path", "email_address", "local_home_path"],
     );
   });
 });

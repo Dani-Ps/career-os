@@ -10,13 +10,15 @@ Open-source, local-first operating system for navigating career direction, capab
 
 ## Repository Layout
 - `agents/`: Public, generic specialized agent definitions (no personal data).
-- `skills/`: Reusable workflows (`capability-audit`, `sync-context`, `reality-test`, `extract-content-ideas`).
+- `skills/`: Reusable workflows (`setup`, `reset`, `capability-audit`, `sync-context`, `reality-test`, `extract-content-ideas`).
+- `.claude/commands/`: Slash command entrypoints (`/setup`, `/reset`) for Claude Code.
 - `templates/`: Clean Markdown vault and config templates copied into your local vault on `init`.
+- `documents/`: Private intake folders (`cv/`, `linkedin/`, `projects/`, `notes/`) for `/setup` (strictly git-ignored except `README.md` and `.gitkeep`).
 - `scripts/` & `tests/`: Zero-dependency Node.js `.mjs` sync engine, privacy auditor, and `node:test` test suite.
 - `vault/` & `local/`: **Strictly git-ignored** local workspace storing your real profile, financial runway, decisions, and `local/sources.json`.
 
 ## Hard Rules (Privacy & Rigor)
-1. **Never commit personal data**: `vault/`, `local/`, emails, phone numbers, real home directory paths, or private notes must stay out of git. Run `node scripts/check-privacy.mjs` before any commit.
+1. **Never commit personal data**: `vault/`, `local/`, user files in `documents/`, emails, phone numbers, real home directory paths, or private notes must stay out of git. Run `node scripts/check-privacy.mjs` before any commit.
 2. **Never flatter or fabricate**: Separate verified evidence from both imposter syndrome and AI-assisted illusions (explicitly distinguish *manual coding fluency* vs *AI-directed architecture and orchestration*).
 3. **Cite sources or flag gaps**: External market or AI claims require a primary source URL + access date (`YYYY-MM-DD`). Unverified figures or assumptions must be tagged `[ASSUMPTION]` or `[UNVERIFIED]`.
 4. **One focused step at a time**: When running `capability-audit`, ask concise, focused questions one block at a time, wait for genuine answers, then synthesize.

@@ -8,6 +8,19 @@
 *.personal.*
 *.private.*
 
+# Private dropped source materials (only folder structure & README are tracked)
+/documents/*
+!/documents/README.md
+!/documents/cv/
+!/documents/linkedin/
+!/documents/projects/
+!/documents/notes/
+/documents/cv/*
+/documents/linkedin/*
+/documents/projects/*
+/documents/notes/*
+!/documents/*/.gitkeep
+
 # Environment, secrets, and local databases
 .env
 .env.*

@@ -24,25 +24,27 @@ AI shifts the value of technical skills every month, making it easy to fall into
 
 ```text
 career-os/
-├── agents/        # 8 specialized, generic agent prompts (public)
-├── skills/        # 4 repeatable agent workflows (public)
-├── templates/     # Clean vault & config starters (public)
-├── scripts/       # Zero-dependency Node ESM sync & privacy guardrails (public)
-├── tests/         # Node test runner suite (public)
-├── vault/         # GIT-IGNORED: your private notes, runway, profile & exam
-└── local/         # GIT-IGNORED: local/sources.json pointing to your real repos
+├── agents/            # 8 specialized, generic agent prompts (public)
+├── skills/            # 6 workflows incl. /setup, /reset, and capability-audit (public)
+├── .claude/commands/  # Slash commands (/setup, /reset) for Claude Code (public)
+├── templates/         # Clean vault & config starters (public)
+├── documents/         # Drop CV, LinkedIn PDF, projects & notes here (user files GIT-IGNORED)
+├── scripts/           # Zero-dependency Node ESM sync & privacy guardrails (public)
+├── tests/             # Node test runner suite (public)
+├── vault/             # GIT-IGNORED: your private notes, runway, profile & exam
+└── local/             # GIT-IGNORED: local/sources.json pointing to your real repos
 ```
 
 | Layer | Committed to Git? | Contents |
 |---|---|---|
-| `agents/`, `skills/`, `templates/`, `scripts/`, `tests/` | Yes | Generic prompts, reusable skills, starters, tests, and privacy checks |
-| `vault/`, `local/sources.json` | **Never** | Your CV, financial runway, decisions, logs, and local filesystem paths |
+| `agents/`, `skills/`, `.claude/commands/`, `templates/`, `scripts/`, `tests/` | Yes | Generic prompts, workflows, starters, tests, and privacy checks |
+| `documents/` *(user files)*, `vault/`, `local/sources.json` | **Never** | Your CV, LinkedIn export, financial runway, decisions, logs, and local paths |
 
-Every commit runs `node scripts/check-privacy.mjs` via `.githooks/pre-commit` (and `.claude/hooks/guard.sh`) and fails closed if any private folder, secret token, real email, phone number, or local `/Users/<name>/` path appears in staged or tracked files.
+Every commit runs `node scripts/check-privacy.mjs` via `.githooks/pre-commit` (and `.claude/hooks/guard.sh`) and fails closed if any private folder, dropped document, secret token, real email, phone number, or local `/Users/<name>/` path appears in staged or tracked files.
 
 ---
 
-## Quick Start (3 Steps)
+## Quick Start (Zero-Friction Onboarding)
 
 Requirements: **Node.js >= 22** and **Git**. Zero `npm install` needed.
 
@@ -54,13 +56,21 @@ git config core.hooksPath .githooks
 
 # 2. Scaffold your private local vault and source configuration
 node scripts/init.mjs
+```
 
-# 3. Edit local/sources.json with your repos/folders, then sync & verify
+3. **Run `/setup` (3 ways to dump your context automatically):**
+   - **Option A — Drop your files in `documents/`:** add your CV (`documents/cv/`), LinkedIn PDF (`documents/linkedin/`), and project/work notes (`documents/projects/`, `documents/notes/`), then open your AI assistant and run **`/setup`** (or `skills/setup/SKILL.md`).
+   - **Option B — Paste one CV in chat:** open your AI assistant, run **`/setup`**, and paste or `@`-mention your resume.
+   - **Option C — Guided interview:** run **`/setup`** with no files and answer structured questions while it builds your private `vault/` and configures `local/sources.json`.
+
+4. **Sync & audit anytime:**
+
+```sh
 node scripts/sync.mjs
 npm run check
 ```
 
-Then open your AI coding assistant in the repo root and ask it to run **`skills/capability-audit/SKILL.md`** starting with **Block 1**.
+Then run **`skills/capability-audit/SKILL.md`** to challenge blind spots, map AI-era leverage, and design your first 48–72h reality test. To wipe local private data and start fresh cleanly, run **`/reset`** (`skills/reset/SKILL.md`).
 
 ---
 
@@ -79,8 +89,10 @@ Then open your AI coding assistant in the repo root and ask it to run **`skills/
 
 ## Included Workflows (`skills/`)
 
-| Skill | Purpose |
+| Skill / Command | Purpose |
 |---|---|
+| `setup` (`/setup`) | Three-path interactive onboarding: drop `documents/`, paste a CV, or guided interview dump into `vault/` |
+| `reset` (`/reset`) | Safely wipe `vault/`, `local/sources.json`, and/or `documents/` with upfront inventory and confirmation |
 | `capability-audit` | Run the sequential 4-block audit grounded in real repo commits and notes |
 | `sync-context` | Read-only sync from git logs, Markdown summaries, folder indexes, and optional Engram |
 | `reality-test` | Design a cheap 48–72h test with upfront success and kill thresholds |
