@@ -1,0 +1,32 @@
+{
+  "name": "career-os",
+  "version": "0.1.0",
+  "description": "Open-source, local-first multi-agent operating system for career navigation, capability audits, and context sync",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dani-Ps/career-os.git"
+  },
+  "homepage": "https://github.com/Dani-Ps/career-os",
+  "keywords": [
+    "career-os",
+    "ai-agents",
+    "claude-code",
+    "antigravity",
+    "obsidian",
+    "privacy-first",
+    "developer-tools"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "init": "node scripts/init.mjs",
+    "sync": "node scripts/sync.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "test": "node --test tests/",
+    "check": "node scripts/check-privacy.mjs && node --test tests/"
+  }
+}

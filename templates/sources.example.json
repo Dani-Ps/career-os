@@ -1,0 +1,33 @@
+{
+  "vaultDir": "vault",
+  "syncDir": "08-Sync",
+  "pulseBasename": "latest-pulse",
+  "gitRepos": [
+    {
+      "name": "my-main-project",
+      "path": "../my-project",
+      "maxCommits": 10
+    }
+  ],
+  "markdownFiles": [
+    {
+      "label": "Project Status",
+      "path": "../my-project/docs/status.md",
+      "maxLines": 40
+    }
+  ],
+  "documentFolders": [
+    {
+      "label": "Career and work documents",
+      "path": "~/Documents",
+      "maxDepth": 1,
+      "exclude": [".DS_Store", "*.key", "*.pem", "*.env*", "*secret*", "*private*"]
+    }
+  ],
+  "engram": {
+    "enabled": false,
+    "projects": [],
+    "query": "decision",
+    "limit": 8
+  }
+}

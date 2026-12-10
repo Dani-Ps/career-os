@@ -1,0 +1,24 @@
+# Private user workspace and personal data (NEVER commit to git)
+/vault/
+/Carrera-OS/
+/local/
+/profile/
+/.career-local/
+/.carrera-local/
+*.personal.*
+*.private.*
+
+# Environment, secrets, and local databases
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.db-wal
+*.db-shm
+
+# Tooling and OS artifacts
+.claude/settings.local.json
+node_modules/
+.DS_Store
